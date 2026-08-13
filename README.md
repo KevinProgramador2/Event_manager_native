@@ -1,6 +1,6 @@
 # Event Manager — Mobile
 
-Aplicativo mobile desenvolvido em **React Native** com **Expo** para gerenciamento de eventos, integrado à ([[Event Manager API])](https://github.com/KevinProgramador2/Gerenciador_de_eventos).
+Aplicativo mobile desenvolvido em **React Native** com **Expo** para gerenciamento de eventos, integrado à [Event Manager API](https://github.com/KevinProgramador2/Gerenciador_de_eventos).
 
 ![React Native](https://img.shields.io/badge/React%20Native-0.81-61DAFB?logo=react)
 ![Expo](https://img.shields.io/badge/Expo-54-000020?logo=expo)
@@ -15,6 +15,9 @@ Aplicativo mobile desenvolvido em **React Native** com **Expo** para gerenciamen
 - Listagem de eventos do administrador autenticado
 - Criar, editar e excluir eventos
 - Modal para cadastro de novos eventos com seletor de data
+- Upload de imagem pela galeria (Base64) ou por URL
+- Barra de busca para filtrar eventos na Home
+- Tema centralizado em `src/constants/tema.ts`
 - Token JWT salvo via `AsyncStorage`
 - Injeção automática do token em todas as requisições
 
@@ -29,6 +32,7 @@ Aplicativo mobile desenvolvido em **React Native** com **Expo** para gerenciamen
 | Axios | Comunicação com a API |
 | AsyncStorage | Persistência local (token, credenciais) |
 | DateTimePicker | Seletor de data nativo |
+| Expo ImagePicker | Seleção de imagem da galeria |
 
 ## Estrutura do Projeto
 
@@ -38,8 +42,17 @@ Aplicativo mobile desenvolvido em **React Native** com **Expo** para gerenciamen
 | `src/components/` | EventCard, EventModal, Header |
 | `src/navigation/` | AppNavigator — Stack (Login → Cadastro → Home) |
 | `src/service/` | api.ts — axios com interceptor de token |
-| `src/constants/` | Chaves do AsyncStorage |
+| `src/constants/` | Tema centralizado (cores e raios) e chaves do AsyncStorage |
 | `src/types/` | Tipagens TypeScript (Evento, navegação) |
+
+## Convenções
+
+- Nomenclatura de variáveis, funções e estilos em português (ex.: `carregando`, `abrirModalAdicionar`, `botaoSalvar`)
+- Cores e raios centralizados em `src/constants/tema.ts` — sem valores hexadecimais espalhados no código
+
+## Imagens de eventos
+
+O campo `imagem` aceita uma **URL** ou uma imagem em **Base64** vinda da galeria. Para armazenar Base64, a coluna `imagem` do banco precisa ser `TEXT` — em bancos criados antes dessa mudança, execute `ALTER TABLE eventos ALTER COLUMN imagem TYPE TEXT;`.
 
 ## Como executar
 
