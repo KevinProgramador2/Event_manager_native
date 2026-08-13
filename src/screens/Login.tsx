@@ -46,6 +46,10 @@ export default function LoginScreen({ navigation }: Props) {
       return;
     }
 
+    if (email.trim() || senha.trim()) {
+      Alert.alert('Login feito com sucesso!')
+    }
+
     try {
       setCarregando(true);
 
