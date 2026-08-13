@@ -1,6 +1,7 @@
 import React from 'react';
 import { Alert, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Evento } from '../types/event';
+import { CORES, RAIO } from '../constants/tema';
 
 interface EventCardProps {
   item: Evento;
@@ -26,26 +27,26 @@ export function EventCard({ item, onEdit, onDelete }: EventCardProps) {
         source={{
           uri: item.imagem || 'https://via.placeholder.com/300x150?text=Sem+Imagem',
         }}
-        style={styles.cardImage}
+        style={styles.imagem}
       />
-      <View style={styles.cardContent}>
-        <Text style={styles.cardTitle}>{item.nome}</Text>
-        <Text style={styles.cardInfo}>{item.data}</Text>
-        <Text style={styles.cardInfo}>{item.localizacao}</Text>
+      <View style={styles.conteudo}>
+        <Text style={styles.titulo}>{item.nome}</Text>
+        <Text style={styles.info}>{item.data}</Text>
+        <Text style={styles.info}>{item.localizacao}</Text>
 
-        <View style={styles.cardActions}>
+        <View style={styles.acoes}>
           <TouchableOpacity
-            style={[styles.actionButton, styles.editButton]}
+            style={[styles.botaoAcao, styles.botaoEditar]}
             onPress={() => onEdit(item)}
           >
-            <Text style={styles.actionButtonText}>Editar</Text>
+            <Text style={[styles.textoBotao, styles.textoEditar]}>Editar</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.actionButton, styles.deleteButton]}
+            style={[styles.botaoAcao, styles.botaoExcluir]}
             onPress={handleDelete}
           >
-            <Text style={styles.actionButtonText}>Excluir</Text>
+            <Text style={styles.textoBotao}>Excluir</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -55,50 +56,53 @@ export function EventCard({ item, onEdit, onDelete }: EventCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    backgroundColor: CORES.branco,
+    borderRadius: RAIO.card,
     marginBottom: 16,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: CORES.verdeAguaClaro,
   },
-  cardImage: {
+  imagem: {
     width: '100%',
     height: 160,
   },
-  cardContent: {
+  conteudo: {
     padding: 16,
   },
-  cardTitle: {
+  titulo: {
     fontSize: 20,
     fontWeight: 'bold',
     marginBottom: 8,
-    color: '#1A1A1A',
+    color: CORES.textoPrimario,
   },
-  cardInfo: {
+  info: {
     fontSize: 15,
-    color: '#666',
+    color: CORES.tealEscuro,
     marginBottom: 4,
   },
-  cardActions: {
+  acoes: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
     marginTop: 12,
     gap: 8,
   },
-  actionButton: {
+  botaoAcao: {
     paddingHorizontal: 14,
     paddingVertical: 8,
-    borderRadius: 6,
+    borderRadius: 8,
   },
-  editButton: {
-    backgroundColor: '#FFC107',
+  botaoEditar: {
+    backgroundColor: CORES.azulClaro,
   },
-  deleteButton: {
-    backgroundColor: '#DC3545',
+  botaoExcluir: {
+    backgroundColor: CORES.tealEscuro,
   },
-  actionButtonText: {
-    color: '#FFF',
+  textoBotao: {
+    color: CORES.branco,
     fontWeight: 'bold',
+  },
+  textoEditar: {
+    color: CORES.textoEscuro,
   },
 });

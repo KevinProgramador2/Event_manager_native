@@ -6,6 +6,8 @@ import {
     Alert,
     FlatList,
     StyleSheet,
+    Text,
+    TextInput,
     View,
 } from 'react-native';
 import { EventCard } from '../components/EventCard';
@@ -15,6 +17,7 @@ import { STORAGE_KEYS } from '../constants/storage';
 import { RootStackParamList } from '../types/event';
 import api from '../service/api';
 import { Evento } from '../types/event';
+import { CORES, RAIO } from '../constants/tema';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
@@ -23,6 +26,7 @@ export default function HomeScreen({ navigation }: Props) {
     const [carregando, setCarregando] = useState(false);
     const [modalVisivel, setModalVisivel] = useState(false);
     const [eventoEditando, setEventoEditando] = useState<Evento | null>(null);
+    const [busca, setBusca] = useState('');
 
     useEffect(() => {
         carregarEventos();
@@ -92,17 +96,36 @@ export default function HomeScreen({ navigation }: Props) {
         setModalVisivel(true);
     };
 
+    const eventosFiltrados = busca.trim()
+        ? eventos.filter((evento) =>
+            evento.nome.toLowerCase().includes(busca.trim().toLowerCase())
+        )
+        : eventos;
+
     return (
         <View style={styles.container}>
             <Header onAdd={abrirModalAdicionar} onLogout={handleLogout} />
 
+            <View style={styles.containerBusca}>
+                <TextInput
+                    style={styles.campoBusca}
+                    placeholder="Buscar eventos"
+                    placeholderTextColor={CORES.tealMedio}
+                    value={busca}
+                    onChangeText={setBusca}
+                />
+            </View>
+
             {carregando ? (
-                <ActivityIndicator size="large" color="#007AFF" style={{ marginTop: 40 }} />
+                <ActivityIndicator size="large" color={CORES.primaria} style={{ marginTop: 40 }} />
             ) : (
                 <FlatList
-                    data={eventos}
+                    data={eventosFiltrados}
                     keyExtractor={(item) => String(item.id)}
-                    contentContainerStyle={styles.listContainer}
+                    contentContainerStyle={styles.listaContainer}
+                    ListEmptyComponent={
+                        <Text style={styles.textoVazio}>Nenhum evento encontrado</Text>
+                    }
                     renderItem={({ item }) => (
                         <EventCard
                             item={item}
@@ -129,9 +152,30 @@ export default function HomeScreen({ navigation }: Props) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F5F5F5',
+        backgroundColor: CORES.fundo,
     },
-    listContainer: {
+    containerBusca: {
+        paddingHorizontal: 16,
+        paddingVertical: 12,
+    },
+    campoBusca: {
+        backgroundColor: CORES.branco,
+        paddingHorizontal: 16,
+        paddingVertical: 10,
+        borderRadius: RAIO.campo,
+        borderWidth: 1,
+        borderColor: CORES.azulClaro,
+        fontSize: 15,
+        color: CORES.textoPrimario,
+    },
+    listaContainer: {
         padding: 16,
+        flexGrow: 1,
+    },
+    textoVazio: {
+        textAlign: 'center',
+        marginTop: 32,
+        color: CORES.tealEscuro,
+        fontSize: 15,
     },
 });

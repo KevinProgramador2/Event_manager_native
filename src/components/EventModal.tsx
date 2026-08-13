@@ -10,6 +10,7 @@ import {
     View,
 } from 'react-native';
 import { Evento } from '../types/event';
+import { CORES, RAIO } from '../constants/tema';
 
 const formatarData = (date: Date): string => {
     const year = date.getFullYear();
@@ -68,25 +69,28 @@ export function EventModal({ visible, onClose, onSave, evento }: EventModalProps
 
     return (
         <Modal visible={visible} animationType="slide" transparent>
-            <View style={styles.modalOverlay}>
-                <View style={styles.modalContainer}>
-                    <Text style={styles.modalTitle}>
-                        {evento ? 'Editar Evento' : 'Novo Evento'}
+            <View style={styles.overlay}>
+                <View style={styles.containerModal}>
+                    <Text style={styles.tituloModal}>
+                        {evento ? 'Editar Evento' : 'Cadastro de Evento'}
                     </Text>
 
+                    <Text style={styles.rotulo}>Título do Evento</Text>
                     <TextInput
-                        style={styles.input}
+                        style={styles.campo}
                         placeholder="Nome do evento"
+                        placeholderTextColor={CORES.tealMedio}
                         value={nome}
                         onChangeText={setNome}
                         editable={!evento}
                     />
 
+                    <Text style={styles.rotulo}>Data</Text>
                     <TouchableOpacity
-                        style={styles.input}
+                        style={styles.campo}
                         onPress={() => setShowDatePicker(true)}
                     >
-                        <Text style={{ fontSize: 16, color: data ? '#1A1A1A' : '#999' }}>
+                        <Text style={data ? styles.textoData : styles.textoPlaceholder}>
                             {data || 'Selecione a data'}
                         </Text>
                     </TouchableOpacity>
@@ -106,35 +110,37 @@ export function EventModal({ visible, onClose, onSave, evento }: EventModalProps
                         />
                     )}
 
+                    <Text style={styles.rotulo}>Local</Text>
                     <TextInput
-                        style={styles.input}
+                        style={styles.campo}
                         placeholder="Localização"
+                        placeholderTextColor={CORES.tealMedio}
                         value={localizacao}
                         onChangeText={setLocalizacao}
                     />
 
+                    <Text style={styles.rotulo}>Imagem do Evento (opcional)</Text>
                     <TextInput
-                        style={styles.input}
-                        placeholder="URL da imagem (opcional)"
+                        style={styles.campo}
+                        placeholder="URL da imagem"
+                        placeholderTextColor={CORES.tealMedio}
                         value={imagemUrl}
                         onChangeText={setImagemUrl}
                     />
 
-                    <View style={styles.modalButtons}>
-                        <TouchableOpacity
-                            style={[styles.modalButton, styles.cancelModalButton]}
-                            onPress={onClose}
-                        >
-                            <Text style={styles.cancelModalText}>Cancelar</Text>
-                        </TouchableOpacity>
+                    <TouchableOpacity
+                        style={styles.botaoSalvar}
+                        onPress={handleSave}
+                    >
+                        <Text style={styles.textoSalvar}>Salvar Evento</Text>
+                    </TouchableOpacity>
 
-                        <TouchableOpacity
-                            style={[styles.modalButton, styles.saveModalButton]}
-                            onPress={handleSave}
-                        >
-                            <Text style={styles.saveModalText}>Salvar</Text>
-                        </TouchableOpacity>
-                    </View>
+                    <TouchableOpacity
+                        style={styles.botaoCancelar}
+                        onPress={onClose}
+                    >
+                        <Text style={styles.textoCancelar}>Cancelar</Text>
+                    </TouchableOpacity>
                 </View>
             </View>
         </Modal>
@@ -142,56 +148,68 @@ export function EventModal({ visible, onClose, onSave, evento }: EventModalProps
 }
 
 const styles = StyleSheet.create({
-    modalOverlay: {
+    overlay: {
         flex: 1,
-        backgroundColor: 'rgba(0,0,0,0.5)',
+        backgroundColor: CORES.sobreposicao,
         justifyContent: 'center',
         padding: 20,
     },
-    modalContainer: {
-        backgroundColor: '#FFF',
-        borderRadius: 12,
+    containerModal: {
+        backgroundColor: CORES.quaseBranco,
+        borderRadius: RAIO.card,
         padding: 24,
     },
-    modalTitle: {
+    tituloModal: {
         fontSize: 20,
         fontWeight: 'bold',
         marginBottom: 16,
         textAlign: 'center',
+        color: CORES.primaria,
     },
-    input: {
-        backgroundColor: '#F9F9F9',
+    rotulo: {
+        fontSize: 13,
+        fontWeight: '600',
+        color: CORES.tealEscuro,
+        marginBottom: 6,
+    },
+    campo: {
+        backgroundColor: CORES.branco,
         paddingHorizontal: 14,
-        paddingVertical: 10,
-        borderRadius: 8,
+        paddingVertical: 12,
+        borderRadius: RAIO.campo,
         marginBottom: 12,
         borderWidth: 1,
-        borderColor: '#DDD',
+        borderColor: CORES.azulClaro,
+        fontSize: 15,
+        color: CORES.textoPrimario,
     },
-    modalButtons: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginTop: 12,
+    textoData: {
+        fontSize: 15,
+        color: CORES.textoPrimario,
     },
-    modalButton: {
-        flex: 1,
-        paddingVertical: 12,
-        borderRadius: 8,
+    textoPlaceholder: {
+        fontSize: 15,
+        color: CORES.tealMedio,
+    },
+    botaoSalvar: {
+        backgroundColor: CORES.primaria,
+        paddingVertical: 14,
+        borderRadius: RAIO.botao,
         alignItems: 'center',
-        marginHorizontal: 4,
+        marginTop: 8,
     },
-    cancelModalButton: {
-        backgroundColor: '#E0E0E0',
-    },
-    saveModalButton: {
-        backgroundColor: '#007AFF',
-    },
-    cancelModalText: {
-        color: '#333',
+    textoSalvar: {
+        color: CORES.branco,
+        fontSize: 16,
         fontWeight: 'bold',
     },
-    saveModalText: {
-        color: '#FFF',
-        fontWeight: 'bold',
+    botaoCancelar: {
+        alignItems: 'center',
+        padding: 12,
+    },
+    textoCancelar: {
+        color: CORES.tealEscuro,
+        fontSize: 15,
+        fontWeight: '600',
     },
 });

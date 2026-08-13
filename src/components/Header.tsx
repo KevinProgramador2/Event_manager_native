@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { CORES } from '../constants/tema';
 
 interface HeaderProps {
   onAdd: () => void;
@@ -8,42 +9,59 @@ interface HeaderProps {
 
 export function Header({ onAdd, onLogout }: HeaderProps) {
   return (
-    <View style={styles.header}>
-      <TouchableOpacity style={styles.addButton} onPress={onAdd}>
-        <Text style={styles.addButtonText}>+ Novo Evento</Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.logoutButton} onPress={onLogout}>
-        <Text style={styles.logoutButtonText}>Sair</Text>
-      </TouchableOpacity>
+    <View style={styles.cabecalho}>
+      <Text style={styles.titulo}>Meus Eventos</Text>
+      <View style={styles.acoes}>
+        <TouchableOpacity style={styles.botaoAdicionar} onPress={onAdd}>
+          <Text style={styles.textoAdicionar}>+</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.botaoSair} onPress={onLogout}>
+          <Text style={styles.textoSair}>Sair</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  header: {
+  cabecalho: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    padding: 16,
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: 1,
-    borderBottomColor: '#E0E0E0',
-  },
-  addButton: {
-    backgroundColor: '#007AFF',
+    alignItems: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 8,
+    paddingVertical: 14,
+    backgroundColor: CORES.primaria,
   },
-  addButtonText: {
-    color: '#FFF',
+  titulo: {
+    color: CORES.branco,
+    fontSize: 20,
     fontWeight: 'bold',
   },
-  logoutButton: {
-    paddingHorizontal: 16,
-    paddingVertical: 10,
+  acoes: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
   },
-  logoutButtonText: {
-    color: '#DC3545',
+  botaoAdicionar: {
+    width: 34,
+    height: 34,
+    borderRadius: 999,
+    backgroundColor: CORES.brancoTranslucido,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textoAdicionar: {
+    color: CORES.primaria,
+    fontSize: 24,
+    fontWeight: 'bold',
+    lineHeight: 28,
+  },
+  botaoSair: {
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+  },
+  textoSair: {
+    color: CORES.branco,
     fontWeight: 'bold',
   },
 });
