@@ -125,14 +125,6 @@ export default function LoginScreen({ navigation }: Props) {
         </TouchableOpacity>
       </View>
 
-      <TouchableOpacity
-        style={styles.linkRecuperar}
-        onPress={() => { }}
-        disabled
-      >
-        <Text style={styles.textoRecuperar}>Esqueceu sua senha?</Text>
-      </TouchableOpacity>
-
       <View style={styles.containerSwitch}>
         <Switch
           value={gravarSenha}
