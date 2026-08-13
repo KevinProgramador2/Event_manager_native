@@ -48,14 +48,14 @@ export default function LoginScreen({ navigation }: Props) {
       return;
     }
 
-    if (email.trim() || senha.trim()) {
-      Alert.alert('Login feito com sucesso!')
-    }
-
     try {
       setCarregando(true);
 
       const response = await api.post('/v1/auth/login', { email, senha });
+
+      if (email.trim() || senha.trim()) {
+        Alert.alert('Login feito com sucesso!')
+      }
 
       const { token, adminId } = response.data;
 
